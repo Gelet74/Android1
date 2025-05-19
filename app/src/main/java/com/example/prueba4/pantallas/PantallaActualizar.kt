@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -15,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.prueba4.modelo.MangaJSON
 
@@ -72,14 +74,20 @@ fun PantallaActualizar(
         TextField(
             value = precio,
             label = { Text(text = "Precio") },
-            onValueChange = { precio = it }) // 🛠 Validaremos después que sea un número válido
+            onValueChange = { precio = it },// 🛠 Validaremos después que sea un número válido
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            //textStyle = TextStyle(Color.Red, fontWeight = FontWeight.Bold)
+            )
 
         Spacer(Modifier.height(16.dp))
 
         TextField(
             value = cantidad,
             label = { Text(text = "Cantidad") },
-            onValueChange = { cantidad = it }) // 🛠 También validaremos que sea un número
+            onValueChange = { cantidad = it }, // 🛠 También validaremos que sea un número
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            //textStyle = TextStyle(Color.Red, fontWeight = FontWeight.Bold)
+            )
 
         Spacer(Modifier.height(16.dp))
 
