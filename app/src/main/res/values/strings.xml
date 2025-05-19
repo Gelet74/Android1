@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Prueba4</string>
+    <string name="phainon">Phainon</string>
+    <string name="pantallainicial">Pantalla Inicial</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="Siguiente">Siguiente</string>
+    <string name="Atras">Atras</string>
+    <string name="inicio">Inicio</string>
+    <string name="Insertar">Insertar</string>
+    <string name="Actualizar">Actualizar</string>
+    <string name="atras">Atras</string>
+    <string name="cargando">Cargando</string>
+    <string name="error">Error</string>
+</resources>
