@@ -98,8 +98,6 @@ fun PantallaInsertar(
                     return@Button // 🛠 Detenemos la ejecución si hay datos inválidos
                 }
 
-                val listaGenero = genero.split(",").map { it.trim() }
-
                 // 🛠 Creamos un objeto `MangaBBDD` en lugar de `MangaJSON`
                 val nuevoManga = MangaBBDD(
                     id = 0, // 🛠 La BBDD generará un ID automáticamente
