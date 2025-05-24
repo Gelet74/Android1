@@ -31,7 +31,7 @@ fun PantallaActualizar(
     var autor by remember { mutableStateOf(mangaJSON.autor) }
     var genero by remember { mutableStateOf(mangaJSON.genero.joinToString(",")) } // Convertimos la lista a String
     var precio by remember { mutableStateOf(mangaJSON.precio.toString()) }
-    var cantidad by remember { mutableStateOf(mangaJSON.cantidad.toString()) }
+    var cantidad by remember { mutableStateOf(mangaJSON.stock.toString()) }
     var agotado by remember { mutableStateOf(mangaJSON.agotado) } // Estado de disponibilidad
 
     Column(
@@ -102,33 +102,41 @@ fun PantallaActualizar(
 
         Button(
             onClick = {
-                // 🛠 Validamos que `precio` y `cantidad` sean valores numéricos antes de actualizar
+                // Validar que los campos no estén vacíos
+                if (nombre.isEmpty() || autor.isEmpty() || genero.isEmpty() || precio.isEmpty() || cantidad.isEmpty()) {
+                    println("❌ Error: Todos los campos deben estar llenos.")
+                    return@Button // Si falta algún dato, no actualizamos
+                }
+
+                // Validamos que `precio` y `cantidad` sean números válidos
                 val precioFinal = precio.toDoubleOrNull()
                 val cantidadFinal = cantidad.toIntOrNull()
 
                 if (precioFinal == null || cantidadFinal == null) {
                     println("❌ Error: Precio y cantidad deben ser números válidos.")
-                    return@Button // 🛠 Si los valores son inválidos, no seguimos con la actualización
+                    return@Button
                 }
 
-                // 🛠 Convertimos `género` de String a Lista de Strings
+                // Convertimos `género` de String a Lista de Strings
                 val listaGenero = genero.split(",").map { it.trim() }
 
-                // 🛠 Creamos el nuevo objeto actualizado
+                // Creamos el nuevo objeto actualizado
                 val mangaJSONActualizado = MangaJSON(
                     id = mangaJSON.id,
                     nombre = nombre,
                     autor = autor,
                     genero = listaGenero,
                     precio = precioFinal,
-                    cantidad = cantidadFinal,
-                    agotado = agotado, // 🛠 Se actualiza el estado de agotado según el Switch
+                    stock = cantidadFinal,
+                    agotado = agotado
                 )
 
-                // 🛠 Se envía el manga actualizado
+                // Se envía el manga actualizado
                 onMangaActualizado(mangaJSONActualizado)
-            }) {
+            }
+        ) {
             Text(text = "Actualizar")
         }
+
     }
 }

@@ -88,31 +88,30 @@ fun PantallaInsertar(
 
         Spacer(Modifier.height(16.dp))
 
+        val botonActivo = nombre.isNotBlank() && autor.isNotBlank() && genero.isNotBlank() &&
+                precio.toDoubleOrNull() != null && cantidad.toIntOrNull() != null
+
         Button(
             onClick = {
-                // 🛠 Validamos que precio y cantidad sean números válidos antes de insertar
-                val precioFinal = precio.toDoubleOrNull()
-                val cantidadFinal = cantidad.toIntOrNull()
+                val precioFinal = precio.toDoubleOrNull() ?: 0.0
+                val cantidadFinal = cantidad.toIntOrNull() ?: 0
+                val listaGenero = genero.split(",").map { it.trim() }
 
-                if (nombre.isBlank() || autor.isBlank() || precioFinal == null || cantidadFinal == null) {
-                    println("❌ Error: Todos los campos deben estar completos y el precio/cantidad deben ser números válidos.")
-                    return@Button // 🛠 Detenemos la ejecución si hay datos inválidos
-                }
-
-                // 🛠 Creamos un objeto `MangaBBDD` en lugar de `MangaJSON`
                 val nuevoManga = MangaBBDD(
-                    id = 0, // 🛠 La BBDD generará un ID automáticamente
+                    id = 0,
                     nombre = nombre,
                     autor = autor,
                     precio = precioFinal,
                     cantidad = cantidadFinal,
-                    agotado = agotado // 🛠 Se usa el valor seleccionado en el Switch
+                    agotado = agotado
                 )
 
-                println("📥 Insertando manga en la BBDD: $nuevoManga")
                 onInsertarPulsado(nuevoManga)
-            }) {
+            },
+            enabled = botonActivo // ✅ Solo se habilita si los datos son válidos
+        ) {
             Text(text = "Insertar")
         }
+
     }
 }

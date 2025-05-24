@@ -120,7 +120,7 @@ fun PantallaListaMangas(
                         onClick = { onMangaPulsado(manga) },
                         //modificamos esta linea
                         onLongClick = { mangaAEliminar = manga }
-                    ), // 📌 Al hacer long click, mostramos el diálogo                    ),
+                    ), // 📌 Al hacer long click, mostramos el diálogo
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
                 Row(
@@ -146,26 +146,49 @@ fun PantallaListaMangas(
                     ) {
                         //String nombre
                         Text(
-                            text = manga.nombre,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold
+                            text = "Nombre: ${manga.nombre}",
+                            fontSize = 16.sp,
+                            color = Color.Gray
                         )
                         //String autor
                         Text(
-                            text = manga.autor,
+                            //text = manga.autor,
+                            text = "Autor: ${manga.autor}",
                             fontSize = 14.sp,
                             color = Color.Gray
                         )
                         //Lista genero
+
                         Text(
-                            //para que no de error si la lista esta vacia
-                            //añado una verificación
-                            text = if (manga.genero.isNotEmpty()) manga.genero[0] else "Sin género",
-                            fontSize = 12.sp,
-                            fontStyle = FontStyle.Italic
+                            text = "Géneros:",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
                         )
-
-
+                        // 📌 Mostrar lista completa de géneros
+                        //esta lista saldría en vertical
+//                        manga.genero.forEach { genero ->
+//                            Text(
+//                                text = genero,
+//                                fontSize = 14.sp,
+//                                fontStyle = FontStyle.Italic,
+//                                color = Color.Gray
+//                            )
+//                        }
+                        // 📌 Mostrar géneros en horizontal con `Row`
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Start
+                        ) {
+                            manga.genero.forEach { genero ->
+                                Text(
+                                    text = genero,
+                                    fontSize = 14.sp,
+                                    fontStyle = FontStyle.Italic,
+                                    color = Color.Gray,
+                                    modifier = Modifier.padding(end = 8.dp) // Espacio entre géneros
+                                )
+                            }
+                        }
                         Spacer(modifier = Modifier.height(4.dp))
 
                         Row(
@@ -175,9 +198,15 @@ fun PantallaListaMangas(
                             Text(text = "${manga.precio}€")
 
                             Text(
+                                text = "Stock: ${manga.stock}",
+                                fontSize = 16.sp
+                            )
+
+                            Text(
                                 text = if (manga.agotado) "AGOTADO" else "DISPONIBLE",
-                                color = if (manga.agotado) Color.Red else Color.Green,
-                                fontWeight = FontWeight.Bold
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (manga.agotado) Color.Red else Color.Green
                             )
                         }
                     }

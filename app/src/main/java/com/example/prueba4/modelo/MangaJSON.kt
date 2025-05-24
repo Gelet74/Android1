@@ -16,7 +16,7 @@ data class MangaJSON(
     @SerialName(value = "precio")
     val precio: Double,
     @SerialName(value = "stock")
-    val cantidad: Int,
+    val stock: Int,
     @SerialName(value = "agotado")
     val agotado: Boolean,
 //    @SerialName(value = "imagen")
