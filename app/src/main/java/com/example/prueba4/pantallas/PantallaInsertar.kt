@@ -71,6 +71,7 @@ fun PantallaInsertar(
 
         TextField(
             value = cantidad,
+            label = { Text(text = "Cantidad") },
             onValueChange = { cantidad = it }, // 🛠 También validaremos que sea un número
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             //textStyle = TextStyle(Color.Red, fontWeight = FontWeight.Bold)
