@@ -14,10 +14,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -97,6 +103,9 @@ fun PantallaListaMangas(
     onMangaEliminado: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    //Para poner el alert al eliminar
+    var mangaAEliminar by remember { mutableStateOf<MangaJSON?>(null) }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize() // 🛠 Esto evita espacios innecesarios y mejora la distribución
@@ -109,8 +118,9 @@ fun PantallaListaMangas(
                     .padding(vertical = 4.dp)
                     .combinedClickable(
                         onClick = { onMangaPulsado(manga) },
-                        onLongClick = { onMangaEliminado(manga.id) }
-                    ),
+                        //modificamos esta linea
+                        onLongClick = { mangaAEliminar = manga }
+                    ), // 📌 Al hacer long click, mostramos el diálogo                    ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
             ) {
                 Row(
@@ -175,6 +185,27 @@ fun PantallaListaMangas(
             }
         }
     }
-}
 
+    // 🔹 Muestra el AlertDialog si hay un manga seleccionado para eliminar
+    if (mangaAEliminar != null) {
+        AlertDialog(
+            onDismissRequest = { mangaAEliminar = null },
+            title = { Text("Confirmación") },
+            text = { Text("¿Estás seguro de que quieres eliminar ${mangaAEliminar!!.nombre}?") },
+            confirmButton = {
+                TextButton(onClick = {
+                    onMangaEliminado(mangaAEliminar!!.id)
+                    mangaAEliminar = null
+                }) {
+                    Text("Sí")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mangaAEliminar = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+}
 
