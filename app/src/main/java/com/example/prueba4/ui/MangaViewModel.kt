@@ -57,7 +57,7 @@ class MangaViewModel(
 
     init {
         obtenerMangasJSON()
-        obtenerMangasBBDD()
+        //obtenerMangasBBDD()
     }
 
     fun obtenerMangasJSON() {
@@ -124,25 +124,27 @@ class MangaViewModel(
         viewModelScope.launch {
             mangasUIState = MangasUIState.Cargando
             try {
-                val lista = repositorioBBDD.obtenerTodosMangas() // 🛠 Usando Room en lugar de API
-                MangasUIState.ObtenerExitoTodosBBDD(lista)
+                val lista = repositorioBBDD.obtenerTodosMangas()
+                mangasUIState = MangasUIState.ObtenerExitoTodosBBDD(lista)
             } catch (e: Exception) {
-                MangasUIState.Error
+                mangasUIState = MangasUIState.Error
             }
         }
     }
+
     fun obtenerMangaBBDD(id:Int) {
         viewModelScope.launch {
             mangasUIState = MangasUIState.Cargando
             try {
-                val lista = repositorioBBDD.obtenerManga(id) // 🛠 Usando Room en lugar de API
+                val lista = repositorioBBDD.obtenerManga(id)
                 mangaBBDDPulsado = lista
-                MangasUIState.ObtenerExitoBBDD(lista)
+                mangasUIState = MangasUIState.ObtenerExitoBBDD(lista)
             } catch (e: Exception) {
-                MangasUIState.Error
+                mangasUIState = MangasUIState.Error
             }
         }
     }
+
 
     fun insertarMangaBBDD(mangaBBDD: MangaBBDD) {
         viewModelScope.launch {
